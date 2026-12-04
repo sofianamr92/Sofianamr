@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "A verified contact inquiry submitted from the Sofian Amr portfolio contact page.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique inquiry identifier matching ^[a-zA-Z0-9_\\-]+$",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Sender full name",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Sender email address",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Inquiry subject",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "description": "Inquiry message body",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "ar"],
+          "description": "Active interface language when submitted"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "archived"],
+          "description": "Review status managed by portfolio owner"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        }
+      },
+      "required": ["id", "name", "email", "subject", "message", "language", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Portfolio contact inquiries. Visitors may create validated inquiries with status 'new'; only the verified portfolio owner (sofianamr92@gmail.com) may read, update status, or delete."
+    }
+  }
+}

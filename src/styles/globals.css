@@ -1,0 +1,73 @@
+@import "lenis/dist/lenis.css";
+
+:root {
+  --color-warm-white: #F7F3EC;
+  --color-deep-black: #1A1A1A;
+  --color-golden-accent: #D98E2B;
+  --color-warm-gray: #8A8378;
+  --color-pure-white: #FFFFFF;
+  --hairline-dark: rgba(26, 26, 26, 0.12);
+  --hairline-light: rgba(247, 243, 236, 0.14);
+}
+
+html {
+  background-color: var(--color-warm-white);
+  color: var(--color-deep-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[lang="ar"],
+[data-lang="ar"],
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+html[lang="en"],
+[data-lang="en"],
+.font-english {
+  font-family: var(--font-english);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-warm-white);
+  color: var(--color-deep-black);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+/* Enforce locked font across interactive form & UI elements */
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-balance {
+  text-wrap: balance;
+}
+
+/* Subtle selection styling */
+::selection {
+  background-color: var(--color-golden-accent);
+  color: var(--color-deep-black);
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.dir-ltr-lock {
+  direction: ltr;
+}
